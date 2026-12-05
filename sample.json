@@ -1,0 +1,51 @@
+{
+  "guitars": [
+    {
+      "id": "Alto",
+      "profile": "solid",
+      "widthMm": 300
+    },
+    {
+      "id": "Widebody",
+      "profile": "solid",
+      "widthMm": 370
+    },
+    {
+      "id": "Nickel",
+      "profile": "hollow",
+      "widthMm": 325
+    },
+    {
+      "id": "Sunburst",
+      "profile": "hollow",
+      "widthMm": 322
+    },
+    {
+      "id": "Travel",
+      "profile": "travel",
+      "widthMm": 190
+    }
+  ],
+  "stands": [
+    {
+      "id": "Compact",
+      "profile": "solid",
+      "maxWidthMm": 310
+    },
+    {
+      "id": "Wide",
+      "profile": "solid",
+      "maxWidthMm": 375
+    },
+    {
+      "id": "Cradle",
+      "profile": "hollow",
+      "maxWidthMm": 340
+    },
+    {
+      "id": "Spare",
+      "profile": "offset",
+      "maxWidthMm": 390
+    }
+  ]
+}
