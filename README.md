@@ -21,3 +21,9 @@ The allocator finds the largest one-guitar-per-stand matching. The report lists 
 
 After building, run `python check.py` with Python 3.11 or newer.
 The checks cover the sample, edge cases, and invalid inputs.
+
+## Report field `singleOptionGuitars`
+
+Guitars with just one compatible stand before allocation, in input order.
+
+Every JSON object must have unique field names, including nested records.

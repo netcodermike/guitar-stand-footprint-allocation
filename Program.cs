@@ -6,6 +6,7 @@ try
         throw new ArgumentException("Pass one path to a JSON input file, such as sample.json.");
     string path = Path.GetFullPath(args[0]);
     using var data = JsonDocument.Parse(File.ReadAllText(path));
+    CheckFields(data.RootElement);
     Console.WriteLine(JsonSerializer.Serialize(
         Analyze(data.RootElement),
         new JsonSerializerOptions { WriteIndented = true, PropertyNamingPolicy = JsonNamingPolicy.CamelCase }));
@@ -25,6 +26,23 @@ static string RequiredText(JsonElement item, string property)
     if (string.IsNullOrWhiteSpace(value))
         throw new ArgumentException($"{property} needs a value.");
     return value;
+}
+
+static void CheckFields(JsonElement node)
+{
+    if (node.ValueKind == JsonValueKind.Array)
+    {
+        foreach (var item in node.EnumerateArray()) CheckFields(item);
+    }
+    else if (node.ValueKind == JsonValueKind.Object)
+    {
+        var keys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var field in node.EnumerateObject())
+        {
+            if (!keys.Add(field.Name)) throw new ArgumentException($"Duplicate field: {field.Name}");
+            CheckFields(field.Value);
+        }
+    }
 }
 
 static object Analyze(JsonElement input)
@@ -47,6 +65,7 @@ static object Analyze(JsonElement input)
 
     return new
     {
+        SingleOptionGuitars = guitars.Where((g, i) => compatible[i].Length == 1).Select(g => g.Id),
         Matched = forGuitar.Count(s => s >= 0), GuitarCount = guitars.Length,
         Assignments = priority.Select(g =>
         {
